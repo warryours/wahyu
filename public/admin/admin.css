@@ -66,6 +66,7 @@ textarea {
   font-weight: 700;
   font-size: 0.9rem;
 }
+#pw,
 input[type="password"],
 input[type="search"],
 input[type="number"],
@@ -296,4 +297,28 @@ main {
   border-radius: 999px;
   font-size: 0.9rem;
   z-index: 20;
+}
+.pw-wrap {
+  position: relative;
+}
+.pw-wrap #pw {
+  padding-right: 48px;
+}
+.pw-toggle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--burgundy);
+  cursor: pointer;
+}
+.pw-toggle svg[hidden] {
+  display: none;
 }

@@ -17,7 +17,7 @@
     });
   }
   function toast(t) { var e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.appendChild(e); setTimeout(function () { e.remove() }, 2200) }
-  function showLogin() { clearInterval(timer); $('app').hidden = true; $('login').hidden = false; $('pw').focus() }
+  function showLogin() { setPw(false); clearInterval(timer); $('app').hidden = true; $('login').hidden = false; $('pw').focus() }
   function showApp() { $('login').hidden = true; $('app').hidden = false; load(); clearInterval(timer); timer = setInterval(function () { if (!document.querySelector('.order[open]')) load() }, 30000) }
 
   $('login-form').addEventListener('submit', function (e) {
@@ -25,6 +25,19 @@
     api('/api/admin/login', { method: 'POST', body: { password: $('pw').value } })
       .then(function () { $('pw').value = ''; showApp() })
       .catch(function (x) { $('login-err').textContent = x.message });
+  });
+  function setPw(show) {
+    var i = $('pw'), b = $('pw-toggle');
+    i.type = show ? 'text' : 'password';
+    b.setAttribute('aria-pressed', show ? 'true' : 'false');
+    b.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+    b.querySelector('.eye-on').hidden = show;
+    b.querySelector('.eye-off').hidden = !show;
+  }
+  $('pw-toggle').addEventListener('click', function () {
+    var i = $('pw'), s = i.selectionStart, e = i.selectionEnd;
+    setPw(i.type === 'password'); i.focus();
+    try { i.setSelectionRange(s, e) } catch (x) {}
   });
   $('logout').addEventListener('click', function () { api('/api/admin/logout', { method: 'POST' }).then(showLogin) });
 
